@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "HashSig fold/build exact kernel frontier: buildTree subtree kernel iff, foldPath sibling kernel iff, sharp oracle read positions and index bits",
+  "claim": "Contribution.result proves the exact kernel and read frontier of the pinned Statement.HashSignatures Merkle fold/build pair (HashSig.OverPermutation.foldPath and buildTree, pure Id evaluation, import Statement.HashSignatures) that both pinned hash-based schemes use to fold authentication paths and build subtree roots. Write fold(node,idx,sib,n,v) for foldPath in Id and build(leaf,node,l,i) for buildTree in Id. (1) buildTree kernel iff: for every l, i, (forall node, build(leaf,node,l,i) = build(leaf',node,l,i)) iff leaf and leaf' agree on the subtree range [i*2^l, (i+1)*2^l): the built root determines exactly those 2^l leaf values and nothing outside them, for every node oracle. (2) foldPath sibling kernel iff: for every idx, n, (forall node v, fold(node,idx,sib,n,v) = fold(node,idx,sib',n,v)) iff sib and sib' agree on levels [0,n): the folded root reads exactly the first n siblings. (3) Node-oracle read invariance: if two node oracles agree at every read position (t, idx/2^(t+1)) for t < n, on all payloads, the folds are equal: the fold consults the oracle only at those n positions. (4) Sharpness on every read position: for every l < n there are two oracles agreeing off (l, idx/2^(l+1)) whose folds differ: no read position can be dropped. (5) Sharpness of every index bit: for every l < n there are indices a, b differing only at bit l (a = 0, b = 2^l) whose folds differ under a fixed oracle, siblings and start value: every bit below n steers the fold. Together these pin exactly what the two pinned schemes' path folding and tree building depend on: the subtree leaf range, the first n siblings, the n oracle positions (t, idx/2^(t+1)), and all index bits below n, with both directions proved and every boundary witnessed.",
+  "novelty": "First kernel/read-set classification of the pinned HashSig foldPath/buildTree pair itself. The credited foldPath overshoot defect classifies only what happens past the tree height (a zero sibling is hashed); the closed reconstruction milestone proves only the identity direction (folding sibling subtrees rebuilds the root under the honest node); the credited otsLeaf read-set classifies which claimed values a single OTS leaf reads, not the fold/build kernels; the open EthLib node read-set PR classifies the EthLib Merkle node/climb functions of a different module, and the open levels-truncation PR classifies which levels of an authentication path survive truncation. None of these states, for the pinned foldPath/buildTree, exactly which leaf values, siblings, oracle positions and index bits the outputs depend on. This submission proves both directions: invariance off the exact read set and sharpness on every element of it (separating oracles built from the pinned little-endian payload codec), giving the buildTree subtree-range kernel iff, the foldPath sibling kernel iff, the exact oracle read positions (t, idx/2^(t+1)), and per-bit sharpness below n. These are the exact dependency boundaries a verifier or prover implementation of the two pinned schemes must respect: changing any leaf outside the subtree, any sibling at level >= n, or the oracle off the read positions provably cannot change the root, and changing any read leaf, sibling, oracle position or low index bit provably can.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2352",
+      "relationship": "Open PR: exact read set of the pinned EthLib Merkle node function and authentication-path climb (EthLib.Cryptography.Merkle.Tree). Different pinned module and functions (EthLib node/climb) from this submission's Statement.HashSignatures foldPath/buildTree pair, and it states no buildTree leaf-range kernel, no foldPath sibling kernel, and no index-bit sharpness. This submission classifies the HashSig fold/build kernels and read positions of the two pinned schemes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2362",
+      "relationship": "Open PR: pinned leanSPHINCS Merkle levels exact truncation support (which leaf levels survive truncation of an authentication path). It classifies a truncation mask on levels lists, not the dependency kernels of foldPath/buildTree. This submission proves exactly which leaves, siblings, oracle positions and index bits the fold and build outputs depend on, with sharpness witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1539",
+      "relationship": "Closed milestone PR: Merkle path reconstruction is exact in both pinned schemes (foldPath of sibling subtrees rebuilds the root). It proves the identity/reconstruction direction under the honest node oracle only. This submission proves the complementary kernel classification for arbitrary oracles: buildTree identifies two leaf assignments iff they agree on the subtree range, foldPath identifies two sibling sequences iff they agree below n, plus exact oracle read positions and bit sharpness, none of which the reconstruction identity states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-foldpath-overshoot-defect.json",
+      "relationship": "Credited foldPath overshoot defect: past height 32 (and 8/8/10) the fold hashes a zero sibling. A depth-boundary defect classification; it does not state the sibling kernel, the oracle read positions, or index-bit dependence within the valid depth range. This submission classifies the fold's exact dependencies for every n, idx and oracle, in both directions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/pq-pinned-ots-leaf-endpoint-read-set-exact.json",
+      "relationship": "Credited exact read-set and endpoint law for the pinned otsLeaf (which claimed values a single one-time-signature leaf reads). Leaf-level, not fold/build-level: it says nothing about buildTree subtree kernels or foldPath sibling/oracle/bit dependence. This submission is the fold/build analogue at the Merkle layer shared by both schemes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/ethlib-merkle-built-path-siblings-frontier.json",
+      "relationship": "Credited EthLib Built.path frontier at read depth n = level inside the built subtree. It classifies the EthLib path reader, a different module and function from the HashSig fold/build pair, and gives no kernel for buildTree/foldPath. This submission classifies the pinned Statement.HashSignatures fold and build themselves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/ethlib-merkle-covers-helper-order-climb-root.json",
+      "relationship": "Credited EthLib covers/order/climb classification (position order and climb reconstructs the ancestor node). It classifies EthLib positions and climbing, not the dependency kernels of the HashSig fold/build pair. This submission proves exact leaf/sibling/oracle/bit dependency boundaries for foldPath and buildTree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/merkle-multiproof-verify-exact-fiber.json",
+      "relationship": "Credited exact fiber of the EthLib multiproof verifier. Verifier-side success classification for multiproofs; it does not classify what buildTree/foldPath outputs depend on. This submission is the prover/verifier-shared fold/build dependency frontier for the two pinned schemes."
+    }
+  ],
+  "research_direction": "Exact dependency kernels and read frontiers for the pinned leanXMSS/leanSPHINCS Merkle fold/build layer (Statement.HashSignatures).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+        "title": "leanVM Statement.HashSignatures (pinned commit b813e679)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines the pinned HashSig.OverPermutation.foldPath and buildTree, nodePayload and the little-endian byte codec whose exact kernel/read frontier is proved here. The subtree-range kernel iff, sibling kernel iff, oracle read positions and bit sharpness are proved in this submission, not taken from the source.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 toolchain."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-16: queried the local novelty index (records+postings over all tracks) for foldPath/buildTree/kernel/read-set terms and read the nearest credited cards in full (leanxmss-foldpath-overshoot-defect, pq-pinned-ots-leaf-endpoint-read-set-exact, ethlib-merkle-built-path-siblings-frontier, ethlib-merkle-covers-helper-order-climb-root, merkle-multiproof-verify-exact-fiber); searched GitHub open PRs of the track for foldPath, buildTree, kernel, read-set and read positions (nearest open: #2352 EthLib node exact read set, #2362 levels truncation support; nearest closed: #1539 foldPath reconstruction milestone). No credited or open work classifies the foldPath/buildTree dependency kernels or oracle read positions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hashsig-fold-build-kernel-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hashsig-fold-build-kernel-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the HashSig fold/build kernel frontier after three-way dedup against the credited ledger, the novelty index and open PRs; proved the five-part exact kernel/read frontier in Lean 4.36.0 over the pinned Statement.HashSignatures definitions; verified locally with lean --trust=0 (exit 0, axioms within propext/Classical.choice/Quot.sound) and by bundle reconstruction."
+  },
+  "limitations": "Pure Id evaluation of the pinned monadic definitions (node oracle : Nat -> Nat -> HashInput -> Id Digest), matching the credited foldPath overshoot defect's model; the kernels quantify over every node oracle, so no injectivity or collision assumption on any hash is used: for a fixed colliding oracle distinct read values can of course give equal roots, and the iff statements are exactly the all-oracles dependency boundaries. Sharpness witnesses use the sum-decode and left-decode oracles built from the pinned little-endian payload codec; they show each read position and low index bit can matter, not that a deployed hash separates them. Index-bit sharpness is stated for bits below n via the indices 0 and 2^l; bits at or above n do not steer an n-level fold, which is the sibling-kernel/read-position content. No claim is made about the concrete hash instantiations' collision behavior."
+}
