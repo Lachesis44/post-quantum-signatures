@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact FORS recovery census of the pinned leanSPHINCS verifier: root decomposition, root locality, opening census factored over 24 trees and leaf/path fibres",
+  "claim": "Contribution.result closes the exact recovery census of the pinned leanSPHINCS FORS recovery map Sphincs.Verification.forsRecover: for every permutation pi read in Id, every public seed, hypertree index and digest leaf choice, with no hypotheses, the number of FORS openings recovering each FORS public key K is counted exactly, factored over the 24 trees and, per tree, over leaf-hash value and fold-path fibres. Write rootsOf for the 24 tree roots an opening reaches, treeFiber for the openings of one tree recovering a given root, leafFiber for the secrets hashing to a given leaf value, and pathFiber for the length-z paths folding a leaf value to a given node, factored level by level over nodeFiber sibling counts. The census is closed by the root decomposition (forsRecover is forsPublicKey of the 24 rootsOf roots) with root locality (openings with the same 24 roots recover the same key) and payload sharpness (distinct root vectors give distinct digestsPayload inputs): the census at K is the sum over root vectors R with forsPublicKey R = K of the product over the 24 trees of treeFiber at R, each treeFiber is the sum over leaf values v of leafFiber v times pathFiber at height 10 from v with pathFiber factoring level by level, and the censuses over all keys sum to 2^33792, the number of all openings, so the census partitions the full opening space by recovered key. Protocol consumer: FORS recovery uniqueness - the census is the exact equivocation mass of the recovery map, bounding how many openings recover each public key the verifier accepts against.",
+  "novelty": "The single hardest obstacle is the exact fibre census of the pinned FORS recovery map: how many of the 2^33792 openings recover each FORS public key, factored over the 24 trees and per tree over leaf-hash and fold-path fibres. It is closed by the root decomposition of forsRecover through the root vector (sequenceFin factorisation) with root locality and payload sharpness, and per tree by the leaf-hash/fold fibre factorisation. Protocol consumer: FORS recovery uniqueness - the census bounds the equivocation mass of the recovery map. Credited neighbours classify other aspects of forsRecover: leaf-equivocation extracts hash collisions from accepted signatures differing below an agreeing FORS position, message-binding and opening-binding classify full-verifier acceptance fibres, fors-permutation-support counts hash calls. None counts openings by recovered key. This submission proves the root decomposition of forsRecover, root-level locality (the recovered key depends only on the 24 roots) with payload sharpness (distinct roots give distinct hash inputs, via the digestsOfPayload inverse), the census as a sum over root vectors of per-tree fibre products, the per-tree factorisation, and the total 2^33792. Open neighbour #2327 (FORS recovery masking and first-divergence, claimed) classifies split-at-every-height masking of the recovery fold, no census. Open neighbour #3378 (signer forsOpen recovery law) is signer-side correctness; this submission counts all verifier-side openings by recovered key. The credited hashsig-codec-truncation-exact gives the digestsOfPayload inverse used for payload sharpness; the census is proved here. Open #3529 classifies signer-side forsOpen Option staging, not the verifier-side census. Open #3535 states a HashSig foldPath checkpoint/split composition - one fold's law, not fibre counts.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-leaf-equivocation.json",
+      "relationship": "Credited nearest neighbour by function: position binding for the pinned verifier - two accepted signatures at one index differing below an agreeing hypertree or FORS position give a hash collision there, extracting forsTreeRecover/forsPublicKey roots along the way. A collision-extraction classification of accepted signature pairs; it does not count openings by recovered key, factor the census over root vectors or trees, or factor tree fibres over leaf hashes and fold paths. This submission proves the root decomposition, root locality with payload sharpness, the full opening census and its per-tree fibre factorisation, none of which a collision extraction states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2327",
+      "relationship": "Open claimed neighbour: FORS recovery masking and first-divergence frontier - split at every height, sibling order, root absorption for the recovery fold. A masking/divergence classification of the fold; it states no census of openings by recovered key and no root-vector or per-tree fibre factorisation. This submission counts openings exactly (sum over root vectors of per-tree fibre products, per-tree fibres over leaf-hash and level-by-level path fibres); masking laws do not give these counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3378",
+      "relationship": "Open neighbour: signer-side FORS opening/recovery law - the signer's forsOpen opening recovers the signer's FORS public key at every leaf choice. Signer correctness for honest openings; it does not count arbitrary verifier-side openings by recovered key. This submission is entirely verifier-side: every opening (honest or not) is counted by the key forsRecover returns, factored over trees, leaf hashes and fold paths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/hashsig-codec-truncation-exact.json",
+      "relationship": "Credited codec neighbour: little-endian roundtrip, digestsOfPayload inverse of digestsPayload, truncateHash fibres. This submission uses the payload inverse only for payload sharpness (distinct root vectors give distinct forsPublicKey inputs), reproving the segment and roundtrip lemmas in bundle form; the census, root locality and fibre factorisations over forsRecover/forsTreeRecover are not codec content and are proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-opening-binding.json",
+      "relationship": "Credited forgery-extraction neighbour: from an accepted signature it extracts a located collision, a WOTS+C one-time event, or the honest FORS opening. It classifies accepted signatures of the full verifier, not the recovery map: forsRecover appears only as the definition of forsKey, with no fibre count, no root locality and no census total."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-fors-permutation-support.json",
+      "relationship": "Credited support neighbour: proves at least 264 distinct permutation inputs occur during forsRecover. A lower bound on the trace support, not a count of openings per recovered key; no decomposition of forsRecover through the 24 roots and no product formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3529",
+      "relationship": "Open neighbour: signer-side forsOpen Option first-failure staging (least failing tree or roots-hash stage) - the signing opening step, not the verifier-side forsRecover census over arbitrary openings proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3535",
+      "relationship": "Open neighbour: HashSig foldPath checkpoint/split composition law for one fold - not the per-tree fibre counts of openings by recovered key proved here."
+    }
+  ],
+  "research_direction": "Exact FORS recovery census of the pinned leanSPHINCS verifier: root decomposition, root locality, opening census factored over 24 trees and leaf/path fibres.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM Statement.LeanSphincs (pinned commit b813e679)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines the pinned leanSPHINCS verifier whose FORS recovery map is classified here: Sphincs.Verification.forsRecover / forsTreeRecover / forsLeafHash / forsPublicKey / digestsPayload / digestsOfPayload / foldPath and the field types ForsTreeIndex, ForsLeafIndex, ForsTreeOpening, over a permutation parameter read in Id. The root decomposition, root locality with payload sharpness, recovery census factored over the 24 trees and leaf/path fibres, and the total opening count are proved in this submission, not taken from the source.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 toolchain."
+      }
+    ],
+    "discovery_basis": "Four-gate dedup 2026-12-20, rescanned 2026-12-21: (1) credited ledger scanned by every top-level statement function (forsRecover, forsTreeRecover, forsPublicKey, forsLeafHash, digestsPayload, digestsOfPayload, sequenceFin, foldPath): leaf-equivocation, opening-binding, message-binding, fors-permutation-support, fors-exposure-exact-law, fors-signer-permutation-census (signer side), hashsig-codec-truncation-exact (payload codec) - none states a recovery census, root-vector factorisation or per-tree fibre factorisation; (2) local novelty index (3,213 merged records): forsRecover/forsPublicKey hits are the binding/support/cost records above, no opening census; (3) GitHub open-PR rescan: slug 404 on research; open forsRecover hits #2327 (masking/first-divergence, no census) and #3378 (signer forsOpen recovery law) read and distinct; #3529 signer forsOpen staging, #3535 foldPath split, #3557 traversal equivalence distinguished in novelty; accepting-root census #3436 counts acceptance over roots/randomizers, not FORS opening fibres; (4) closed scan: no closed merit verdict on a FORS recovery census; #3409 proof-invalid (FORS walk factorization over Params) disclosed. Proved in Lean 4.36.0: root decomposition via sequenceFin in Id, root locality, payload sharpness via the digestsOfPayload inverse, census by equivariant counting over root vectors and per-tree leaf/path fibres, total 2^33792."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-fors-recovery-census-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leansphincs-fors-recovery-census-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact FORS recovery census of the pinned leanSPHINCS verifier: openings counted by recovered FORS public key, factored over the 24 trees and per tree over leaf-hash value and fold-path fibres, closed by the root decomposition with root locality and payload sharpness; the censuses partition all 2^33792 openings. Protocol consumer: FORS recovery uniqueness (equivocation mass per key)."
+  },
+  "limitations": "Exact census for the pinned Sphincs.Verification.forsRecover/forsTreeRecover/forsPublicKey of Statement.LeanSphincs (leanVM b813e679) with the permutation read in Id. The census factors over per-tree fibres treeFiber and, inside a tree, over leaf-hash fibres leafFiber and fold-path fibres pathFiber; it does not evaluate those fibres in closed form (they depend on the pinned hash fibres) and makes no statement about signer-side openings (forsOpen) or about probabilistic acceptance. Payload sharpness is at the input level: distinct root vectors give distinct forsPublicKey hash inputs; equality of recovered keys for distinct root vectors is exactly a hash collision on those inputs, which the census sum over root vectors accounts for."
+}
