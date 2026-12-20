@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact first-failure frontier of the pinned leanSPHINCS hypertree walk: decomposition, trichotomy, locality, failure census",
+  "claim": "Contribution.result closes the exact failure census of the pinned leanSPHINCS hypertree walk Sphincs.Verification.verifyLayers: for every permutation pi read in Id, every public seed, hypertree index, signature fields and FORS key, with no hypotheses, the number of signature fields whose three-layer walk fails is counted exactly by first failing layer. The census is closed by the bind-chain decomposition of verifyLayers 3 into otsLeaf/treeFold layer steps (layerStep: recover the one-time leaf via otsLeaf, fold the authentication path via treeFold; none iff the counter does not encode the value below) together with entry-depth locality: verifyLayers n reads only the layer signatures of layers 3-n..2, so layers above the first failure are irrelevant and the failing-field space factors as free randomizer (2^128) times free FORS opening times layer triple split by first failure: fail0*total1*total2 + (sum over r0 of succ0(r0)*fail1(r0))*total2 + sum over r0,r1 of succ0(r0)*succ1(r0,r1)*fail2(r1), over per-layer success/failure counts layerSucc/layerFail/layerTotal. Corollaries: the first-failure trichotomy (the walk fails iff layer 0 fails, or layer 1 fails after a layer-0 root r0, or layer 2 fails after roots r0,r1), and the verifyFields rejection dichotomy: rejection is exactly a first failing layer at the recovered FORS key or a completed walk whose top root r2 differs from PK.root. Protocol consumer: the SPHINCS acceptance surface - the census gives the exact failing-signature mass rejected at each hypertree layer and the locality fixes which layer signatures each entry depth can read, delimiting every way the pinned verifier's hypertree walk can reject.",
+  "novelty": "The single hardest obstacle is the exact failure census of the pinned three-layer hypertree walk by first failing layer: counting every signature field whose walk returns none, factored over per-layer success/failure counts, randomizer and FORS opening free. It is closed by the bind-chain decomposition of verifyLayers 3 into otsLeaf/treeFold layer steps plus entry-depth locality (verifyLayers n reads only layers 3-n..2): decomposition makes failure a property of the first none in a three-step chain, locality makes layers above the first failure irrelevant, and the census factors the field space as randomizer x FORS opening x layer triple split by first failure. Protocol consumer: verifyFields rejection is exactly a first failing layer or a completed walk with wrong top root, so the census is the exact failing mass rejected at each layer. Neighbours, read in full: credited verifylayers-entry-spectrum gives only per-entry-depth unfolding equations. Credited byte-witness-multiplicity counts accepted signatures at fixed randomizer (success side); this counts failing fields by first failing layer. Credited leansphincs-layer-chunks (#3205) is a chunked-verifier equivalence. Credited merkle-locality-first-deviation (#3142) classifies HashSig buildTree/foldPath leaf-window locality - different functions. Credited hashsig-foldpath-option-failure-exact (#3029) is one fold's success predicate. Closed #3008/#1882 stated pinned first-failure taxonomies but died proof-invalid, no census or general-n locality. Closed #3408 and open successor #3480 state the one-step verifyLayers failure iff, not the three-layer census or read-set locality. Closed #1509, a generic SPHINCS- first-failure taxonomy, was merit-rejected; the increments here are pinned content it cannot state (decomposition, general-n locality, exact census). Open #3333, #3523/#3547, #3212 and closed #3396 classify other recursions or the signer side.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-verifylayers-entry-spectrum.json",
+      "relationship": "Credited nearest neighbour by function: unfolding equations of verifyLayers per entry depth (0 and >=4 reject, 1/2/3 do-block forms, heights 8/8/10). It states what the walk unfolds to, not when it fails: no trichotomy, read-set locality or failing count. This submission proves the bind-chain decomposition, trichotomy iff, locality for every n and the first-failure census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-byte-witness-multiplicity.json",
+      "relationship": "Credited: counts accepted 7740-byte signatures at fixed randomizer via FORS and layer success-transfer sums. Complementary side and domain: this counts failing signature fields by first failing layer (fail0*total1*total2 + ...) and adds trichotomy and locality; failing fields are not the complement of accepted byte strings, and the factorization needs the bind-chain decomposition proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3008",
+      "relationship": "Closed competitor PR, proof-invalid at intake triviality (3/6 parts basic-tactic closed), no merit verdict: pinned verifyFields first-failure taxonomy with concrete literals. Its trichotomy core overlaps components (2)/(5), disclosed proactively. Added here: standalone bind-chain decomposition, general-n entry-depth locality by induction, and the exact first-failure census; every component is universally quantified, avoiding its triviality-doomed concrete parts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1509",
+      "relationship": "Closed competitor PR, merit-rejected: generic SPHINCS- first-failure taxonomy over an abstract scheme, disclosed as the nearest merit-rejected core. Increments here are pinned content a generic taxonomy cannot state: decomposition of the pinned verifyLayers recursion into otsLeaf/treeFold steps, entry-depth read-set locality, and the exact census by first failing layer. The census and locality are the classification content; the trichotomy is their corollary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-layer-chunks.json",
+      "relationship": "Credited 2026-12-20 (PR #3205): chunked hypertree verifier equals the pinned verifier for every legal cut under lawful callback effects. An implementation equivalence over the same walker; it states chunking preserves the result, not when the walk fails. This classifies the pinned walk itself: failure census, entry-depth locality, verifyFields dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/merkle-locality-first-deviation-frontier.json",
+      "relationship": "Credited 2026-12-20 (PR #3142), nearest by theme: HashSig buildTree leaf-window locality with sharpness and foldPath first-deviation payload law. Different functions (buildTree/foldPath vs verifyLayers/verifyFields) and different locality (leaf window vs entry-depth layer read-set); no walk trichotomy or failure census is stated or implied there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3480",
+      "relationship": "Open claimed neighbour (successor of cap-closed #3408): dead counts plus the one-step recursive failure/success iff for verifyLayers. Its one-step iff unrolls toward the trichotomy shape, disclosed proactively. Proved here beyond a one-step transition: three-layer bind-chain decomposition, trichotomy over layers 0/1/2, entry-depth locality by induction, exact failure census, verifyFields dichotomy. Dead counts are entry-spectrum territory, not claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-hypertree-distinct-permutation-inputs.json",
+      "relationship": "Credited verifyLayers-key neighbour: every root-recovering walk queries at least 221 distinct Keccak-f inputs. A success-side query-count lower bound; no failure classification, locality or census. This classifies the failure side exactly and makes no query-count claim."
+    }
+  ],
+  "research_direction": "Exact failure census and entry-depth locality of the pinned leanSPHINCS hypertree verifier walk",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM Statement.LeanSphincs (pinned commit b813e679)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines the pinned leanSPHINCS verifier whose hypertree walk is classified here: Sphincs.Verification.verifyLayers / verifyFields / otsLeaf / treeFold / layerPath / messageDigest / digestIndex / digestForsLeaves / forsRecover and the field types Layer, LayerSignature, SignatureFields, ForsTreeOpening, over a permutation parameter read in Id. The bind-chain decomposition, first-failing-layer trichotomy, entry-depth locality, first-failure census and verifyFields dichotomy are proved in this submission, not taken from the source.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 toolchain."
+      }
+    ],
+    "discovery_basis": "Four-gate dedup 2026-12-20, rescanned 2026-12-21: (1) credited ledger scanned by every top-level statement function (verifyLayers, verifyFields, otsLeaf, treeFold, layerPath, forsRecover, messageDigest): entry-spectrum (unfoldings), byte-witness-multiplicity (accepted counting), layer-chunks (equivalence), merkle-locality #3142, distinct-permutation-inputs, correctness, permutation-count - none states a first-failure trichotomy, entry-depth locality or failure census; (2) local novelty index (3,213 merged records): first-failure/locality/census tokens return no failing-walk census; (3) GitHub open-PR rescan: slug 404 on research, no competitor PR with this slug; open verifyLayers hit #3480 (one-step iff, head unchanged) read in full; #3333 walkChain, #3523/#3547 buildTree, #3212 signer assembly read and distinguished in novelty; (4) closed scan: #3008/#1882 proof-invalid (triviality, no merit verdict), #3408 cap-closed, #1509 merit-rejected generic taxonomy - all disclosed; no closed merit verdict covers the census+locality core. Proved in Lean 4.36.0 from the pinned verifyLayers recursion (brecOn unfolding to otsLeaf/treeFold steps), bind-chain trichotomy, locality by induction on entry depth, census by equivariant counting over layer triples, verifyFields dichotomy."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-hypertree-first-failure-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leansphincs-hypertree-first-failure-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact failure census of the pinned leanSPHINCS hypertree walk by first failing layer, closed by the bind-chain decomposition of verifyLayers 3 into otsLeaf/treeFold layer steps and entry-depth locality; corollaries: first-failing-layer trichotomy and verifyFields rejection dichotomy. Consumer: SPHINCS acceptance surface (exact failing mass per layer)."
+  },
+  "limitations": "Exact frontier for the pinned verifyLayers/verifyFields of Statement.LeanSphincs (leanVM b813e679) with the permutation read in Id (deterministic pinned verifier). The census counts signature fields whose three-layer walk fails, factored by per-layer counts layerSucc/layerFail; it does not evaluate those counts in closed form (they depend on otsLeaf counter-encoding fibres) and makes no probabilistic or signer-side statement."
+}
